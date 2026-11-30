@@ -2,6 +2,8 @@
 
 > **3Blue1Brown 视觉直觉 × Falstad 实时电路仿真 × 交互式 WebGL Keynote**
 >
+> 在线交互体验：**https://sakurasoooo.github.io/embodied-ai-academy/**
+>
 > 面向具身智能与机器人系统学习者的开源交互式 WebGL 教学与自学课件平台。
 
 ## 已上线课程 · Course 01: OSU ENGR 201 / 202 / 203 电气基础实战（12 页）
