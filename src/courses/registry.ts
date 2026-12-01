@@ -12,6 +12,16 @@ export const COURSE_REGISTRY: CourseMetadata[] = [
     tags: ['DC/AC', 'Op-Amp', 'Bode', 'Laplace', '电气隔离'],
   },
   {
+    id: 'ucb-eecs-149',
+    code: 'UCB EECS 149 / CMU 18-649',
+    school: 'UC Berkeley & Carnegie Mellon',
+    title: '信息物理系统（CPS）与分布式嵌入式状态机',
+    subtitle: '层次状态机、混成制动、RMS/EDF 实时调度、CAN 仲裁、看门狗位图与 LTL 验证',
+    status: 'ready',
+    slideCount: 12,
+    tags: ['HSM', 'Hybrid CPS', 'RMS/EDF', 'CAN', 'LTL'],
+  },
+  {
     id: 'osu-ece-473',
     code: 'OSU ECE 322 / 473',
     school: 'Oregon State University · EECS',
@@ -20,16 +30,6 @@ export const COURSE_REGISTRY: CourseMetadata[] = [
     status: 'planned',
     slideCount: 0,
     tags: ['STM32', 'Modbus', 'RS-485', 'RTOS'],
-  },
-  {
-    id: 'ucb-eecs-149',
-    code: 'UCB EECS 149 / CMU 18-649',
-    school: 'UC Berkeley & Carnegie Mellon',
-    title: '信息物理系统（CPS）与分布式嵌入式状态机',
-    subtitle: '混合状态机建模、安全不变量、CAN 总线容错与弱网设备通信',
-    status: 'planned',
-    slideCount: 0,
-    tags: ['FSM', 'CPS', 'CAN', 'MQTT 5.0'],
   },
   {
     id: 'stanford-aa274a',

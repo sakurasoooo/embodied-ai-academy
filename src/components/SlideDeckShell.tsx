@@ -20,6 +20,7 @@ interface SlideDeckShellProps {
   slides: SlideDefinition[];
   currentIndex: number;
   onSelectSlide: (idx: number) => void;
+  onSelectCourse: (courseId: string) => void;
   onResetLab: () => void;
   children: ReactNode;
 }
@@ -30,6 +31,7 @@ export function SlideDeckShell({
   slides,
   currentIndex,
   onSelectSlide,
+  onSelectCourse,
   onResetLab,
   children,
 }: SlideDeckShellProps) {
@@ -93,10 +95,13 @@ export function SlideDeckShell({
     if (!active) return 'bg-slate-800 hover:bg-slate-700';
     switch (tag) {
       case 'ENGR 201':
+      case 'RTOS / Sched':
         return 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]';
       case 'ENGR 202':
+      case 'EECS 149':
         return 'bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.7)]';
       case 'ENGR 203':
+      case 'CMU 18-649':
         return 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]';
       case 'Capstone':
         return 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.7)]';
@@ -137,32 +142,45 @@ export function SlideDeckShell({
                   具身智能自学课程体系 (Course Registry)
                 </div>
                 <div className="space-y-1 mt-1">
-                  {courses.map((c) => (
-                    <div
-                      key={c.id}
-                      onClick={() => setShowCoursesMenu(false)}
-                      className={`p-2 rounded-lg border text-xs transition ${
-                        c.id === activeCourse.id
-                          ? 'bg-cyan-500/15 border-cyan-400/45 text-cyan-100'
-                          : 'bg-slate-900/60 border-slate-800 text-slate-400'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono font-semibold">{c.code}</span>
-                        <span
-                          className={`text-[10px] px-1.5 py-0.5 rounded font-mono ${
-                            c.status === 'ready'
-                              ? 'bg-emerald-500/20 text-emerald-300'
-                              : 'bg-slate-800 text-slate-500'
-                          }`}
-                        >
-                          {c.status === 'ready' ? `${c.slideCount} 页已上线` : '规划中'}
-                        </span>
-                      </div>
-                      <div className="text-[11px] mt-0.5 text-slate-300">{c.title}</div>
-                      <div className="text-[10px] text-slate-500">{c.school}</div>
-                    </div>
-                  ))}
+                  {courses.map((c) => {
+                    const isReady = c.status === 'ready';
+                    const isActive = c.id === activeCourse.id;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        disabled={!isReady}
+                        onClick={() => {
+                          if (isReady) {
+                            onSelectCourse(c.id);
+                            setShowCoursesMenu(false);
+                          }
+                        }}
+                        className={`w-full text-left p-2 rounded-lg border text-xs transition ${
+                          isActive
+                            ? 'bg-cyan-500/15 border-cyan-400/50 text-cyan-100 cursor-pointer'
+                            : isReady
+                            ? 'bg-slate-900/80 border-slate-700/80 text-slate-200 hover:border-cyan-400/60 hover:bg-slate-800/80 cursor-pointer'
+                            : 'bg-slate-900/45 border-slate-800/70 text-slate-500 cursor-not-allowed'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono font-semibold">{c.code}</span>
+                          <span
+                            className={`text-[10px] px-1.5 py-0.5 rounded font-mono shrink-0 ${
+                              isReady
+                                ? 'bg-emerald-500/20 text-emerald-300'
+                                : 'bg-slate-800 text-slate-500'
+                            }`}
+                          >
+                            {isReady ? `${c.slideCount} 页已上线` : '规划中'}
+                          </span>
+                        </div>
+                        <div className="text-[11px] mt-0.5 text-slate-300">{c.title}</div>
+                        <div className="text-[10px] text-slate-500">{c.school}</div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -314,7 +332,7 @@ export function SlideDeckShell({
 
             <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70">
               <div className="font-mono text-[11px] text-slate-300 font-semibold mb-1">
-                OSU 官方大纲对应章节
+                官方课程大纲对应章节
               </div>
               <p className="text-slate-300">{currentSlide.studyNotes.osuReference}</p>
             </div>

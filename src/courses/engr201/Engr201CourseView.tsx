@@ -48,12 +48,14 @@ interface Engr201CourseViewProps {
   currentIndex: number;
   resetCounter: number;
   onSelectSlide: (idx: number) => void;
+  onSelectCourse?: (courseId: string) => void;
 }
 
 export function Engr201CourseView({
   currentIndex,
   resetCounter,
   onSelectSlide,
+  onSelectCourse,
 }: Engr201CourseViewProps) {
   const slide = ENGR_SLIDES[currentIndex];
 
@@ -1181,7 +1183,10 @@ H(s) &= \frac{${(rlcOmega0 * rlcOmega0).toFixed(1)}}{s^2 + ${(2 * rlcZeta * rlcO
         } min-h-0 h-full overflow-hidden`}
       >
         {isCapstone ? (
-          <CapstoneQuizPanel onJumpToSlide={onSelectSlide} />
+          <CapstoneQuizPanel
+            onJumpToSlide={onSelectSlide}
+            onSelectCourse={onSelectCourse}
+          />
         ) : (
           <div className="h-full rounded-2xl border border-cyan-500/20 bg-slate-950/80 backdrop-blur-md p-4 lg:p-5 flex flex-col gap-3.5 overflow-y-auto">
             {/* Title Block */}

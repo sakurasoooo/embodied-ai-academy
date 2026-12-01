@@ -1,9 +1,19 @@
-export type OsuCourseTag = 'Overview' | 'ENGR 201' | 'ENGR 202' | 'ENGR 203' | 'Capstone';
+export type CourseTag =
+  | 'Overview'
+  | 'ENGR 201'
+  | 'ENGR 202'
+  | 'ENGR 203'
+  | 'EECS 149'
+  | 'RTOS / Sched'
+  | 'CMU 18-649'
+  | 'Capstone';
+
+export type OsuCourseTag = CourseTag;
 
 export interface SlideDefinition {
   id: string;
   index: number; // 1-based display number
-  courseTag: OsuCourseTag;
+  courseTag: CourseTag;
   title: string;
   subtitle: string;
   keyTakeaways: string[];
@@ -25,7 +35,7 @@ export interface SlideDefinition {
 export interface QuizQuestion {
   id: string;
   relatedSlideIndex: number; // 0-based slide index for quick jump-back
-  courseTag: OsuCourseTag;
+  courseTag: CourseTag;
   scenario: string;
   question: string;
   options: string[];
