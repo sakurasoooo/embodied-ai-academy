@@ -96,12 +96,15 @@ export function SlideDeckShell({
     switch (tag) {
       case 'ENGR 201':
       case 'RTOS / Sched':
+      case 'DDS Core':
         return 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]';
       case 'ENGR 202':
       case 'EECS 149':
+      case 'ROS 2 Arch':
         return 'bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.7)]';
       case 'ENGR 203':
       case 'CMU 18-649':
+      case 'Real-Time':
         return 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]';
       case 'Capstone':
         return 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.7)]';

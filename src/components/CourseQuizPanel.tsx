@@ -190,12 +190,12 @@ export function CourseQuizPanel({
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="font-mono text-[11px] font-bold text-amber-300">
+                    <div className="flex items-start justify-between gap-1.5">
+                      <span className="font-mono text-[11px] font-bold text-amber-300 leading-tight">
                         {course.code}
                       </span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.5 rounded font-mono ${
+                        className={`text-[10px] px-1.5 py-0.5 rounded font-mono shrink-0 whitespace-nowrap ${
                           isReady
                             ? 'bg-emerald-500/20 text-emerald-300'
                             : 'bg-slate-800 text-slate-500'

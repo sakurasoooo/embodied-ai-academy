@@ -10,6 +10,9 @@ export function CourseTagBadge({ tag }: { tag: CourseTag }) {
     'EECS 149': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
     'RTOS / Sched': 'bg-amber-500/15 text-amber-300 border-amber-500/35',
     'CMU 18-649': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+    'ROS 2 Arch': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
+    'DDS Core': 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+    'Real-Time': 'bg-rose-500/15 text-rose-300 border-rose-500/35',
     Capstone: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
   };
 

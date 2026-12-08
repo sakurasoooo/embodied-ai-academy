@@ -22,6 +22,16 @@ export const COURSE_REGISTRY: CourseMetadata[] = [
     tags: ['HSM', 'Hybrid CPS', 'RMS/EDF', 'CAN', 'LTL'],
   },
   {
+    id: 'ros2-dds-internals',
+    code: 'ROS 2 & DDS Internals',
+    school: 'Open Robotics · OMG DDS / RTPS',
+    title: 'ROS 2 系统架构、DDS 设计哲学与实时性源码剖析',
+    subtitle: 'rclcpp/rcl/rmw 调用栈、WaitSet 饥饿与 EventsExecutor、RTPS 发现/WHC 源码及硬实时零拷贝困局',
+    status: 'ready',
+    slideCount: 12,
+    tags: ['rclcpp/rmw', 'DDS/RTPS', 'Real-Time', 'Zero-Copy', 'Zenoh'],
+  },
+  {
     id: 'osu-ece-473',
     code: 'OSU ECE 322 / 473',
     school: 'Oregon State University · EECS',

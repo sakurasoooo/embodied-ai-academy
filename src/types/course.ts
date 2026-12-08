@@ -6,9 +6,19 @@ export type CourseTag =
   | 'EECS 149'
   | 'RTOS / Sched'
   | 'CMU 18-649'
+  | 'ROS 2 Arch'
+  | 'DDS Core'
+  | 'Real-Time'
   | 'Capstone';
 
 export type OsuCourseTag = CourseTag;
+
+export interface SourceCodeSnippet {
+  repoPath: string;
+  language: string;
+  code: string;
+  highlights: string[];
+}
 
 export interface SlideDefinition {
   id: string;
@@ -27,6 +37,7 @@ export interface SlideDefinition {
     osuReference: string;
     pitfallWarning: string;
   };
+  sourceSnippet?: SourceCodeSnippet;
   hasScope?: boolean;
   cameraPosition?: [number, number, number];
   cameraTarget?: [number, number, number];

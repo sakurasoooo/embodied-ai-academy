@@ -54,13 +54,36 @@
 
 ---
 
+## 已上线课程 03 · ROS 2 & DDS Internals 系统架构、源码解析与实时性难题（12 页）
+
+直达链接：`#course=ros2-dds-internals&slide=1`
+
+逐层剖开 Open Robotics **ROS 2（`rclcpp → rcl → rosidl → rmw`）** 与 **OMG DDS / RTPS（CycloneDDS / Fast DDS）** 源码级设计哲学，右侧内置「实验参数控制台 ↔ C/C++ 核心源码」双标签透视，并直面 ROS 2 社区至今仍未彻底解决的三大底层痛点（硬实时长尾抖动、变长非 POD 伪零拷贝、Wi-Fi 组播发现风暴与 `rmw_zenoh`）：
+
+| 页码 | 科目 | 主题 | 3D WebGL 交互实验与分析仪 |
+| :---: | :---: | :--- | :--- |
+| 01 | Overview | 从 ROS 1 到 ROS 2：五层中间件解耦 | 3D 五层架构协议塔，点击高亮 `rclcpp / rcl / rmw / DDS / Zenoh` ABI 边界 |
+| 02 | ROS 2 Arch | `publish()` 到 `take()` 调用栈与类型擦除 | 3D 反射管线 + 示波器对比 CycloneDDS 惰性 `serdata` 与立即 CDR 序列化延迟 |
+| 03 | ROS 2 Arch | Executor 源码：WaitSet 饥饿 vs EventsExecutor | 3D 队列积压 + 24ms 甘特图复现高频 Timer 100% 饿死订阅，一键切换 FIFO 消除饥饿 |
+| 04 | ROS 2 Arch | `CallbackGroup` 并发锁与进程内零拷贝池 | 对比 `MutuallyExclusive` 同步调 Service 死锁、`Reentrant` 与 `unique_ptr` 零拷贝池 |
+| 05 | DDS Core | DDS 设计哲学：DCPS 全局数据空间 | 3D `@key` 实例透明数据空间 + 故障注入 `NO_WRITERS` 与 `TransientLocal` 晚加入同步 |
+| 06 | DDS Core | RTPS 线协议与 SPDP / SEDP 两阶段发现 | 3D 全连接发现网 + 缩放曲线对比 `DDS O(N²)`、`Discovery Server` 与 `rmw_zenoh` |
+| 07 | DDS Core | `WriterHistoryCache` 与 `HEARTBEAT/ACKNACK` | 3D 历史缓存槽位 + RTPS 线序甘特图，注入 `Seq #3` 丢包对比精准重传、过早淘汰 `GAP` 与 `KEEP_ALL` 反压 |
+| 08 | DDS Core | QoS 正交契约与 RxO 偏序匹配源码 | 自由组合 Writer/Reader 策略，实时观测 `QOS_INCOMPATIBLE` 静默隔离盾与诊断原因 |
+| 09 | Real-Time | 未解难题 ①：硬实时链路断裂与跨层优先级反转 | 逐项开关 `PREEMPT_RT`、`mlockall`、DDS `SCHED_FIFO` 与回调组隔离，观测直方图 `p99.9` 收敛至 `<200μs` |
+| 10 | Real-Time | 未解难题 ②：变长非 POD 伪零拷贝与 RMW 碎片化 | 对比传统 4 次拷贝、同进程 `unique_ptr` 与 Iceoryx SHM，亲测 `PointCloud2 (vector)` 触发非 POD 退化 |
+| 11 | Real-Time | 未解难题 ③：Wi-Fi 发现风暴与 `rmw_zenoh` 演进 | 切换 DDS 组播全网洪泛、Discovery Server 与 `zenohd` 单播路由，观测 Wi-Fi 信道占用直方图骤降 |
+| 12 | Capstone | ROS 2 & DDS 架构师通关自测 | 6 道真实源码排障自测，错题一键回跳对应 3D 实验页与源码面板 |
+
+---
+
 ## 技术栈
 
 - **框架**：React 19 + TypeScript + Vite 6 + Tailwind CSS v4
 - **3D WebGL 引擎**：Three.js + `@react-three/fiber` v9 + `@react-three/drei` v10（纯 WebGL CanvasTexture 精灵标签，零 DOM Portal 穿模与卸载报错）
 - **实时仪器**：自研 60fps Canvas 2D 荧光示波器 / 波特图 / RTOS 甘特图 / CAN 11-bit 逻辑分析仪 / LTL 轨迹仪
 - **数学渲染**：KaTeX 动态实时公式
-- **测试**：Vitest 纯物理与 CPS 形式化求解引擎单元测试（20/20 全覆盖）
+- **测试**：Vitest 纯物理、CPS 与 ROS 2 / DDS 仿真求解引擎单元测试（30/30 全覆盖）
 
 ## 本地运行
 
@@ -88,6 +111,7 @@ pnpm build
 
 - [x] **Course 01**: OSU `ENGR 201 / 202 / 203` — 电气基础、模拟滤波与动态瞬态（已上线）
 - [x] **Course 02**: UCB `EECS 149` & CMU `18-649` — 信息物理系统（CPS）与分布式嵌入式状态机（已上线）
-- [ ] **Course 03**: OSU `ECE 322 / 473` — 半导体器件、MCU 外设与 RS-485/Modbus 工业总线
-- [ ] **Course 04**: Stanford `AA 274A` & UMich `ROB 530` — ROS 2 自主移动机器人定位、SLAM 与运动控制
-- [ ] **Course 05**: CMU `16-891` & Open-RMF — 多机器人规划协同（MAPF）与集群调度
+- [x] **Course 03**: `ROS 2 & DDS Internals` — ROS 2 系统架构、OMG DDS 源码剖析与硬实时/零拷贝/Zenoh 难题（已上线）
+- [ ] **Course 04**: OSU `ECE 322 / 473` — 半导体器件、MCU 外设与 RS-485/Modbus 工业总线
+- [ ] **Course 05**: Stanford `AA 274A` & UMich `ROB 530` — ROS 2 自主移动机器人定位、SLAM 与运动控制
+- [ ] **Course 06**: CMU `16-891` & Open-RMF — 多机器人规划协同（MAPF）与集群调度

@@ -5,17 +5,24 @@ import { ENGR_SLIDES } from './courses/engr201/slidesData';
 import { Engr201CourseView } from './courses/engr201/Engr201CourseView';
 import { EECS149_SLIDES } from './courses/eecs149/slidesData';
 import { Eecs149CourseView } from './courses/eecs149/Eecs149CourseView';
+import { ROS2_SLIDES } from './courses/ros2dds/slidesData';
+import { Ros2DdsCourseView } from './courses/ros2dds/Ros2DdsCourseView';
 import type { SlideDefinition } from './types/course';
 
-type ReadyCourseId = 'osu-engr-201-203' | 'ucb-eecs-149';
+type ReadyCourseId = 'osu-engr-201-203' | 'ucb-eecs-149' | 'ros2-dds-internals';
 
 const SLIDES_BY_COURSE: Record<ReadyCourseId, SlideDefinition[]> = {
   'osu-engr-201-203': ENGR_SLIDES,
   'ucb-eecs-149': EECS149_SLIDES,
+  'ros2-dds-internals': ROS2_SLIDES,
 };
 
 function isReadyCourseId(id: string | null | undefined): id is ReadyCourseId {
-  return id === 'osu-engr-201-203' || id === 'ucb-eecs-149';
+  return (
+    id === 'osu-engr-201-203' ||
+    id === 'ucb-eecs-149' ||
+    id === 'ros2-dds-internals'
+  );
 }
 
 function readRouteFromHash(): { courseId: ReadyCourseId; slideIndex: number } {
@@ -99,9 +106,17 @@ export default function App() {
           onSelectSlide={handleSelectSlide}
           onSelectCourse={handleSelectCourse}
         />
-      ) : (
+      ) : activeCourseId === 'ucb-eecs-149' ? (
         <Eecs149CourseView
           key="ucb-eecs-149"
+          currentIndex={currentIndex}
+          resetCounter={resetCounter}
+          onSelectSlide={handleSelectSlide}
+          onSelectCourse={handleSelectCourse}
+        />
+      ) : (
+        <Ros2DdsCourseView
+          key="ros2-dds-internals"
           currentIndex={currentIndex}
           resetCounter={resetCounter}
           onSelectSlide={handleSelectSlide}

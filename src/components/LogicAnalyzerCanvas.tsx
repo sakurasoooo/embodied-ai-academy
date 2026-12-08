@@ -42,6 +42,9 @@ interface HistogramAnalyzerProps {
   capacityLine: number;
   capacityLabel: string;
   xLabel?: string;
+  xTickFormatter?: (idx: number) => string;
+  dangerFromBucketIndex?: number;
+  verticalThreshold?: { bucketIndex: number; label: string; color: string };
 }
 
 interface LtlTraceAnalyzerProps {
@@ -118,7 +121,13 @@ export function LogicAnalyzerCanvas(props: LogicAnalyzerProps) {
           if (t % Math.max(1, Math.floor(totalTicks / 12)) === 0 || t === totalTicks) {
             ctx.fillStyle = '#64748b';
             ctx.font = '10px "JetBrains Mono", monospace';
-            ctx.fillText(`${t}${unitLabel}`, x - 6, h - 6);
+            if (t === totalTicks) {
+              ctx.textAlign = 'right';
+              ctx.fillText(`${t}${unitLabel}`, x, h - 6);
+              ctx.textAlign = 'left';
+            } else {
+              ctx.fillText(`${t}${unitLabel}`, x - 6, h - 6);
+            }
           }
         }
 
@@ -324,8 +333,20 @@ export function LogicAnalyzerCanvas(props: LogicAnalyzerProps) {
         const padL = 50;
         const plotW = w - padL - padR;
         const plotH = h - padT - padB;
-        const { buckets, capacityLine, capacityLabel, xLabel } = props;
-        const maxVal = Math.max(capacityLine * 1.4, ...buckets, 10);
+        const {
+          buckets,
+          capacityLine,
+          capacityLabel,
+          xLabel,
+          xTickFormatter,
+          dangerFromBucketIndex,
+          verticalThreshold,
+        } = props;
+        const maxVal = Math.max(
+          capacityLine > 0 ? capacityLine * 1.4 : 10,
+          ...buckets,
+          10
+        );
         const barW = plotW / Math.max(1, buckets.length);
 
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
@@ -354,7 +375,9 @@ export function LogicAnalyzerCanvas(props: LogicAnalyzerProps) {
           const bh = norm * plotH;
           const x = padL + idx * barW + 2;
           const y = padT + plotH - bh;
-          const overloaded = val > capacityLine;
+          const overloaded =
+            (capacityLine > 0 && val > capacityLine) ||
+            (typeof dangerFromBucketIndex === 'number' && idx >= dangerFromBucketIndex);
           ctx.save();
           ctx.fillStyle = overloaded ? '#fb7185' : '#10b981';
           ctx.shadowColor = overloaded ? '#fb7185' : '#10b981';
@@ -365,24 +388,44 @@ export function LogicAnalyzerCanvas(props: LogicAnalyzerProps) {
           if (idx % 2 === 0) {
             ctx.fillStyle = '#64748b';
             ctx.font = '10px "JetBrains Mono", monospace';
-            ctx.fillText(`${idx}s`, x, h - 6);
+            const tickText = xTickFormatter ? xTickFormatter(idx) : `${idx}s`;
+            ctx.fillText(tickText, x, h - 6);
           }
         });
 
-        // Capacity threshold line
-        const yCap = padT + plotH * (1 - capacityLine / maxVal);
-        ctx.save();
-        ctx.strokeStyle = '#f59e0b';
-        ctx.setLineDash([5, 4]);
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(padL, yCap);
-        ctx.lineTo(padL + plotW, yCap);
-        ctx.stroke();
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = '600 10px "JetBrains Mono", monospace';
-        ctx.fillText(capacityLabel, padL + 6, Math.max(padT + 12, yCap - 5));
-        ctx.restore();
+        // Horizontal capacity threshold line
+        if (capacityLine > 0) {
+          const yCap = padT + plotH * (1 - capacityLine / maxVal);
+          ctx.save();
+          ctx.strokeStyle = '#f59e0b';
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(padL, yCap);
+          ctx.lineTo(padL + plotW, yCap);
+          ctx.stroke();
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.fillText(capacityLabel, padL + 6, Math.max(padT + 12, yCap - 5));
+          ctx.restore();
+        }
+
+        // Optional vertical threshold line (e.g. 1000us Real-Time Deadline)
+        if (verticalThreshold) {
+          const xv = padL + verticalThreshold.bucketIndex * barW;
+          ctx.save();
+          ctx.strokeStyle = verticalThreshold.color;
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(xv, padT);
+          ctx.lineTo(xv, padT + plotH);
+          ctx.stroke();
+          ctx.fillStyle = verticalThreshold.color;
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.fillText(verticalThreshold.label, Math.min(w - 130, xv + 5), padT + 14);
+          ctx.restore();
+        }
 
         if (xLabel) {
           ctx.fillStyle = '#94a3b8';
